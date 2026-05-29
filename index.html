@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Koncept Local | Administrare Asociații & Curățenie
+</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f5f7fb;
+color:#222;
+line-height:1.6;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{
+color:white;
+font-size:28px;
+font-weight:700;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#0d6efd;
+}
+
+/* HERO */
+
+header{
+height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.7)),
+url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+
+padding:20px;
+}
+
+.hero{
+max-width:900px;
+color:white;
+animation:fadeUp 1s ease;
+}
+
+.hero h1{
+font-size:70px;
+font-weight:700;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:24px;
+margin-bottom:35px;
+opacity:.95;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 34px;
+border-radius:60px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+display:inline-block;
+}
+
+.btn-primary{
+background:#0d6efd;
+color:white;
+}
+
+.btn-primary:hover{
+background:#0b5ed7;
+transform:translateY(-3px);
+}
+
+.btn-light{
+background:white;
+color:#111;
+}
+
+.btn-light:hover{
+transform:translateY(-3px);
+}
+
+/* SECTIONS */
+
+section{
+padding:100px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+color:#0d1b2a;
+position:relative;
+}
+
+.section-title::after{
+content:'';
+width:80px;
+height:4px;
+background:#0d6efd;
+position:absolute;
+bottom:-15px;
+left:50%;
+transform:translateX(-50%);
+border-radius:10px;
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:25px;
+box-shadow:0 20px 45px rgba(0,0,0,.15);
+}
+
+.about-text{
+font-size:18px;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:#0d6efd;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#0d6efd;
+}
+
+/* PROGRAM */
+
+.schedule{
+background:#0d1b2a;
+color:white;
+padding:50px;
+border-radius:30px;
+max-width:800px;
+margin:auto;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.schedule div{
+display:flex;
+justify-content:space-between;
+padding:14px 0;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+/* CONTACT */
+
+.contact{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.contact-box{
+background:white;
+padding:45px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.contact-box h3{
+font-size:32px;
+margin-bottom:20px;
+}
+
+.socials{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.socials a{
+padding:13px 24px;
+border-radius:50px;
+text-decoration:none;
+background:#0d6efd;
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+.socials a:hover{
+background:#0b5ed7;
+transform:translateY(-2px);
+}
+
+iframe{
+width:100%;
+height:420px;
+border:none;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+padding:18px 22px;
+border-radius:60px;
+text-decoration:none;
+font-weight:600;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+z-index:999;
+transition:.3s;
+}
+
+.whatsapp:hover{
+transform:scale(1.08);
+}
+
+/* FOOTER */
+
+footer{
+background:#09111d;
+color:white;
+text-align:center;
+padding:35px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.about,
+.contact{
+grid-template-columns:1fr;
+}
+
+nav{
+padding:15px 6%;
+}
+
+nav ul{
+display:none;
+}
+
+section{
+padding:80px 6%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/40728100453"
+target="_blank">
+WhatsApp
+</a>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+Koncept Local
+</div>
+
+<ul>
+<li><a href="#">Acasă</a></li>
+<li><a href="#despre">Despre</a></li>
+<li><a href="#servicii">Servicii</a></li>
+<li><a href="#program">Program</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header>
+
+<div class="hero">
+
+<h1>
+Administrare Asociații & Curățenie Profesională
+</h1>
+
+<p>
+Servicii moderne și profesionale pentru asociații,
+birouri, spații comerciale și clădiri rezidențiale
+din Focșani și împrejurimi.
+</p>
+
+<div class="buttons">
+
+<a href="tel:0728100453"
+class="btn btn-primary">
+Sună Acum
+</a>
+
+<a href="https://wa.me/40728100453"
+target="_blank"
+class="btn btn-light">
+WhatsApp
+</a>
+
+<a href="https://www.facebook.com/profile.php?id=100005759898209"
+target="_blank"
+class="btn btn-primary">
+Facebook
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- DESPRE -->
+
+<section id="despre">
+
+<h2 class="section-title">
+Despre Noi
+</h2>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop">
+
+<div class="about-text">
+
+<p>
+Koncept Local oferă servicii profesionale de administrare
+asociații și curățenie pentru spații comerciale,
+birouri, săli de fitness și clădiri rezidențiale
+din Focșani și împrejurimi.
+</p>
+
+<br>
+
+<p>
+Punem accent pe seriozitate, promptitudine și
+servicii moderne adaptate fiecărui client.
+Echipa noastră oferă soluții complete pentru
+întreținere și curățenie profesională.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICII -->
+
+<section id="servicii">
+
+<h2 class="section-title">
+Serviciile Noastre
+</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Office Cleaning</h3>
+<p>Curățenie profesională pentru birouri și spații administrative.</p>
+</div>
+
+<div class="card">
+<h3>Fitness Centre & Gym Cleaning</h3>
+<p>Igienizare și întreținere pentru săli de fitness și centre sportive.</p>
+</div>
+
+<div class="card">
+<h3>Post-Construction Cleaning</h3>
+<p>Curățenie completă după renovări sau construcții.</p>
+</div>
+
+<div class="card">
+<h3>Post-Event Cleaning</h3>
+<p>Servicii rapide și eficiente după evenimente.</p>
+</div>
+
+<div class="card">
+<h3>Multi-Tenant Cleaning</h3>
+<p>Întreținere pentru clădiri și spații cu mai mulți chiriași.</p>
+</div>
+
+<div class="card">
+<h3>Administrare Asociații</h3>
+<p>Administrare completă pentru asociații de proprietari.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROGRAM -->
+
+<section id="program">
+
+<h2 class="section-title">
+Program
+</h2>
+
+<div class="schedule">
+
+<div>
+<span>Luni</span>
+<span>09:00 – 11:00</span>
+</div>
+
+<div>
+<span>Marți</span>
+<span>09:00 – 11:00</span>
+</div>
+
+<div>
+<span>Miercuri</span>
+<span>09:00 – 11:00 / 18:00 – 20:00</span>
+</div>
+
+<div>
+<span>Joi</span>
+<span>09:00 – 11:00 / 18:00 – 19:00</span>
+</div>
+
+<div>
+<span>Vineri</span>
+<span>09:00 – 11:00</span>
+</div>
+
+<div>
+<span>Sâmbătă</span>
+<span>Închis</span>
+</div>
+
+<div>
+<span>Duminică</span>
+<span>Închis</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="section-title">
+Contact & Locație
+</h2>
+
+<div class="contact">
+
+<div class="contact-box">
+
+<h3>Contact Rapid</h3>
+
+<p>
+<strong>Telefon:</strong>
+0728 100 453
+</p>
+
+<p>
+<strong>Adresă:</strong>
+Bulevardul Unirii 8A, Focșani
+</p>
+
+<div class="socials">
+
+<a href="tel:0728100453">
+Sună
+</a>
+
+<a href="https://wa.me/40728100453"
+target="_blank">
+WhatsApp
+</a>
+
+<a href="https://www.facebook.com/profile.php?id=100005759898209"
+target="_blank">
+Facebook
+</a>
+
+</div>
+
+</div>
+
+<div>
+
+<iframe
+src="https://www.google.com/maps?q=Bulevardul+Unirii+8A+Focsani&output=embed">
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 Koncept Local • Administrare Asociații &
+Servicii Profesionale de Curățenie • Focșani
+</p>
+
+</footer>
+
+</body>
+</html>
